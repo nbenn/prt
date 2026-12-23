@@ -69,3 +69,20 @@ test_that("trunc_mat for wide-character columns", {
     "format/wide-8-60.txt"
   )
 })
+
+test_that("format_dt places ellipses between top and bottom rows across tiers", {
+
+  withr::local_options(width = 40L, pillar.subtle = FALSE)
+
+  wide_df <- as.data.frame(
+    setNames(replicate(26L, seq_len(10L), simplify = FALSE), LETTERS)
+  )
+  wide_prt <- create_prt(wide_df, dir = tmp)
+
+  out <- format_dt(wide_prt, n = 2L, width = Inf)
+  ell_idx <- which(out == cli::symbol$ellipsis)
+
+  expect_gte(length(ell_idx), 3L)
+  expect_true(all(grepl("^2\\s", out[ell_idx - 1L])))
+  expect_true(all(grepl("^9\\s", out[ell_idx + 1L])))
+})

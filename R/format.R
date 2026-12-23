@@ -152,8 +152,8 @@ tbl_format_body.dt_prnt <- function(x, setup, ...) {
 
     stopifnot(n_tiers >= 1L)
 
-    inds <- seq_len(n_tiers) * (col_head_len + setup$n_half) +
-      (seq_len(n_tiers) - 1L)
+    inds <- (seq_len(n_tiers) - 1L) * (col_head_len + col_body_len + 1L) +
+      col_head_len + setup$n_half
 
     ell <- style_hint(cli::symbol$ellipsis)
 
